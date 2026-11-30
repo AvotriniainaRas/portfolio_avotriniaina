@@ -31,6 +31,58 @@ export const fr = {
     toLight: 'Activer le thème clair',
     toDark: 'Activer le thème sombre',
   },
+  why: {
+    titleBefore: 'Pourquoi ',
+    titleHighlight: 'me faire confiance',
+    titleAfter: ' pour votre prochain projet ?',
+    intro:
+      'Développeur Junior & DevOps, j’aborde chaque projet avec rigueur : comprendre le besoin avant de coder, livrer un travail propre, et rester joignable jusqu’au bout.',
+    badgeLabel: 'Projets réalisés',
+    points: [
+      {
+        title: 'Rigueur et sens du détail',
+        text: 'Chaque fonctionnalité est vérifiée avant la livraison, jusque dans les moindres détails.',
+      },
+      {
+        title: 'Communication claire',
+        text: 'Des points réguliers à chaque étape : vous savez toujours où en est votre projet.',
+      },
+      {
+        title: 'Fiabilité et autonomie',
+        text: 'Je tiens les engagements pris par écrit et reste joignable jusqu’à la mise en ligne.',
+      },
+    ],
+    stats: [
+      { value: '10', suffix: '+', label: 'Projets réalisés' },
+      { value: '8', suffix: '', label: 'Technologies maîtrisées' },
+      { value: '4', suffix: '', label: 'Types de missions' },
+      { value: '2', suffix: '', label: 'Langues de travail (FR, EN)' },
+    ],
+  },
+  hero: {
+    greeting: 'Bonjour !',
+    titleBefore: 'Je suis ',
+    firstName: 'Avotriniaina',
+    lastName: 'Ras',
+    subtitle: 'Développeur Fullstack & DevOps Junior',
+    quote:
+      'Je conçois et réalise des applications web et mobiles sur mesure, de l’architecture jusqu’au déploiement.',
+    statValue: '10',
+    statLabel: 'Projets réalisés — web, mobile, DevOps & Cloud',
+    photoAlt: 'Avotriniaina Rasamimanana',
+    ctaAbout: 'À propos de moi',
+    follow: 'Me suivre',
+  },
+  finalCta: {
+    titleBefore: 'Un projet en tête ? ',
+    titleHighlight: 'Parlons-en.',
+    description:
+      'Disponible pour de nouvelles missions : freelance, alternance ou projet personnel.',
+    contact: 'Discutons de votre projet',
+    book: 'Réserver un échange',
+    newTab: '(s’ouvre dans un nouvel onglet)',
+    orWrite: 'Ou écrivez-moi directement :',
+  },
   footer: {
     tagline: 'Développeur Fullstack & DevOps Junior',
     availability: 'Disponible pour de nouvelles missions',
@@ -41,11 +93,10 @@ export const fr = {
       `© ${year} Avotriniaina Rasamimanana. Tous droits réservés.`,
   },
   showcase: {
-    label: 'Projets',
     titleBefore: 'Des projets conçus pour de ',
     titleHighlight: 'vrais besoins',
     description:
-      'Applications web et mobiles réalisées pour des usages concrets : transport, école, événementiel, finances personnelles.',
+      'Voici un aperçu de mes réalisations récentes : applications web et mobiles conçues pour des usages concrets.',
     carouselLabel: 'Carrousel des projets',
     carouselRole: 'carrousel',
     slideRole: 'diapositive',
@@ -60,6 +111,46 @@ export const fr = {
     fallbackAlt: (title: string) =>
       `Illustration générée de l'interface du projet ${title}`,
     screenshotAlt: (title: string, subject: string) => `${title} : ${subject}`,
+  },
+  services: {
+    titleBefore: 'Ce que je peux ',
+    titleHighlight: 'construire',
+    items: {
+      web: {
+        title: 'Application web sur mesure',
+        summary: 'De la maquette à la mise en ligne, sur ordinateur comme sur téléphone.',
+      },
+      mobile: {
+        title: 'Application mobile',
+        summary: 'Développée avec Flutter et reliée à vos données.',
+      },
+      deployment: {
+        title: 'Mise en ligne et déploiement',
+        summary:
+          'Votre application en ligne, fiable, sécurisée et facile à mettre à jour.',
+      },
+      rescue: {
+        title: "Reprise d'une application existante",
+        summary: 'Audit, corrections de bugs et nouvelles fonctionnalités.',
+      },
+    },
+  },
+  process: {
+    titleBefore: 'Un projet mené ',
+    titleHighlight: 'étape par étape',
+    steps: {
+      exchange: { title: 'Échange', text: 'On parle de votre besoin.' },
+      scoping: {
+        title: 'Cadrage',
+        text: 'Objectifs, périmètre et planning fixés par écrit.',
+      },
+      mockup: { title: 'Maquette', text: "Vous validez l'interface avant le code." },
+      development: {
+        title: 'Développement',
+        text: 'Réalisé par étapes : vous suivez l’avancement et testez au fur et à mesure.',
+      },
+      delivery: { title: 'Livraison', text: 'Mise en ligne et prise en main.' },
+    },
   },
   notFound: {
     code: 'Erreur 404',

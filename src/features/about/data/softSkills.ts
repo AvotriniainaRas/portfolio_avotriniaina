@@ -1,4 +1,4 @@
-import { Target, Compass, Zap, MessageCircle } from 'lucide-react'
+import { Target, Compass, Zap, MessageCircle, Users } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
 export interface SoftSkill {
@@ -11,4 +11,5 @@ export const SOFT_SKILLS: SoftSkill[] = [
   { label: "Autonomie et sens de l'organisation", icon: Compass },
   { label: "Capacité d'apprentissage rapide", icon: Zap },
   { label: 'Communication claire', icon: MessageCircle },
+  { label: 'Esprit d’équipe', icon: Users },
 ]

@@ -14,3 +14,6 @@ export const SITE_NAME = 'Avotriniaina Ras'
 
 /** Image de partage par défaut (Open Graph / Twitter), chemin relatif à SITE_URL. */
 export const DEFAULT_OG_IMAGE = '/og-image.png'
+
+/** Page de réservation Cal.com (le formulaire de rendez-vous intégré viendra à l'étape contact). */
+export const CAL_URL = 'https://cal.com/avotriniaina-ras'

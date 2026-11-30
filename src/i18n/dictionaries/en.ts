@@ -28,6 +28,58 @@ export const en: Dictionary = {
     toLight: 'Switch to light theme',
     toDark: 'Switch to dark theme',
   },
+  why: {
+    titleBefore: 'Why ',
+    titleHighlight: 'trust me',
+    titleAfter: ' with your next project?',
+    intro:
+      'As a junior developer and DevOps engineer, I approach every project with rigour: understand the need before coding, deliver clean work, and stay reachable until the end.',
+    badgeLabel: 'Projects delivered',
+    points: [
+      {
+        title: 'Rigour and attention to detail',
+        text: 'Every feature is checked before delivery, right down to the smallest details.',
+      },
+      {
+        title: 'Clear communication',
+        text: 'Regular check-ins at every stage: you always know where your project stands.',
+      },
+      {
+        title: 'Reliability and autonomy',
+        text: 'I stick to the commitments agreed in writing and stay reachable until launch.',
+      },
+    ],
+    stats: [
+      { value: '10', suffix: '+', label: 'Projects delivered' },
+      { value: '8', suffix: '', label: 'Technologies mastered' },
+      { value: '4', suffix: '', label: 'Types of missions' },
+      { value: '2', suffix: '', label: 'Working languages (FR, EN)' },
+    ],
+  },
+  hero: {
+    greeting: 'Hello!',
+    titleBefore: 'I’m ',
+    firstName: 'Avotriniaina',
+    lastName: 'Ras',
+    subtitle: 'Fullstack & DevOps Junior Developer',
+    quote:
+      'I design and build custom web and mobile applications, from architecture all the way to deployment.',
+    statValue: '10',
+    statLabel: 'Projects delivered — web, mobile, DevOps & Cloud',
+    photoAlt: 'Avotriniaina Rasamimanana',
+    ctaAbout: 'About me',
+    follow: 'Follow me',
+  },
+  finalCta: {
+    titleBefore: 'Got a project in mind? ',
+    titleHighlight: 'Let’s talk.',
+    description:
+      'Available for new projects: freelance work, a work-study placement or a personal project.',
+    contact: 'Let’s discuss your project',
+    book: 'Book a call',
+    newTab: '(opens in a new tab)',
+    orWrite: 'Or write to me directly:',
+  },
   footer: {
     tagline: 'Fullstack & DevOps Junior Developer',
     availability: 'Available for new projects',
@@ -37,11 +89,10 @@ export const en: Dictionary = {
     rights: (year: number) => `© ${year} Avotriniaina Rasamimanana. All rights reserved.`,
   },
   showcase: {
-    label: 'Projects',
     titleBefore: 'Projects built for ',
     titleHighlight: 'real needs',
     description:
-      'Web and mobile applications made for concrete uses: transport, schools, events, personal finance.',
+      'Here is a look at my recent work: web and mobile applications built for real-world uses.',
     carouselLabel: 'Projects carousel',
     carouselRole: 'carousel',
     slideRole: 'slide',
@@ -55,6 +106,42 @@ export const en: Dictionary = {
     viewAll: 'See all projects',
     fallbackAlt: (title: string) => `Generated illustration of the ${title} interface`,
     screenshotAlt: (title: string, subject: string) => `${title}: ${subject}`,
+  },
+  services: {
+    titleBefore: 'What I can ',
+    titleHighlight: 'build',
+    items: {
+      web: {
+        title: 'Custom web application',
+        summary: 'From mockup to launch, on desktop and on mobile.',
+      },
+      mobile: {
+        title: 'Mobile application',
+        summary: 'Built with Flutter and connected to your data.',
+      },
+      deployment: {
+        title: 'Hosting and deployment',
+        summary: 'Your application online: reliable, secure and easy to update.',
+      },
+      rescue: {
+        title: 'Taking over an existing application',
+        summary: 'Audit, bug fixes and new features.',
+      },
+    },
+  },
+  process: {
+    titleBefore: 'A project carried out ',
+    titleHighlight: 'step by step',
+    steps: {
+      exchange: { title: 'Discussion', text: 'We talk through your needs.' },
+      scoping: { title: 'Scoping', text: 'Goals, scope and schedule agreed in writing.' },
+      mockup: { title: 'Mockup', text: 'You approve the interface before any code.' },
+      development: {
+        title: 'Development',
+        text: 'Built in stages: you follow progress and test along the way.',
+      },
+      delivery: { title: 'Delivery', text: 'Going live and getting you up to speed.' },
+    },
   },
   notFound: {
     code: 'Error 404',

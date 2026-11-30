@@ -31,9 +31,9 @@
   --color-gray-950: #14120f;
 
   /* Rôles : ces valeurs sont celles du thème CLAIR (voir .dark plus bas pour le sombre) */
-  --color-surface: #f6f1e9; /* fond de page : papier chaud */
-  --color-surface-raised: #fbf8f2; /* cartes posées sur le papier */
-  --color-surface-sunken: #eae3d6; /* zones en retrait */
+  --color-surface: #ffffff; /* fond de page : le plus clair */
+  --color-surface-raised: #ffffff; /* cartes posées sur le fond */
+  --color-surface-sunken: #eff0f5; /* sections en alternance : moins clair */
   --color-text: #14120f; /* encre */
   --color-text-muted: #544d41; /* 7,3:1 sur le papier */
   --color-line: #d9d0bf; /* filets décoratifs */
@@ -47,15 +47,16 @@
 
   /* Bandeau d'encre bleutée, identique dans les deux thèmes */
   --color-band: #101a38;
+  --color-night: #030712; /* bleu nuit : bannière finale, dans les deux thèmes */
 
   --shadow-print: 0 1px 0 rgb(20 18 15 / 0.05), 0 14px 28px -14px rgb(20 18 15 / 0.4);
 }
 
 /* Thème sombre : mêmes noms, autres valeurs */
 .dark {
-  --color-surface: #14120f;
-  --color-surface-raised: #1c1915;
-  --color-surface-sunken: #0e0c0a;
+  --color-surface: #000000; /* noir, comme le pied de page */
+  --color-surface-raised: #030712;
+  --color-surface-sunken: #030712; /* sections en alternance : le bleu nuit */
   --color-text: #f6f1e9;
   --color-text-muted: #bdb4a3; /* 9:1 sur l'encre */
   --color-line: #3e382f;

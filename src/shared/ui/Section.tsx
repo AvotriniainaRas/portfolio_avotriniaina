@@ -35,7 +35,12 @@ export function Section({
     <section
       id={id}
       aria-labelledby={labelledBy}
-      className={cn('py-16 sm:py-24', TONES[tone], className)}
+      className={cn(
+        // Un seul espacement vertical pour toutes les sections (le Hero a le sien)
+        'py-8 sm:py-12',
+        TONES[tone],
+        className
+      )}
     >
       <Container>{children}</Container>
     </section>

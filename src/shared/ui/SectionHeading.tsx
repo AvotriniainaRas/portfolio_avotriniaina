@@ -51,10 +51,7 @@ export function SectionHeading({
           )}
         </p>
       )}
-      <Tag
-        id={id}
-        className="text-3xl leading-[1.12] font-semibold sm:text-4xl lg:text-5xl"
-      >
+      <Tag id={id} className="text-3xl leading-[1.12] font-semibold sm:text-4xl">
         {title}
       </Tag>
       {description && (

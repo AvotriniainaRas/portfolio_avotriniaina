@@ -1,8 +1,10 @@
 import { motion } from 'framer-motion'
 import avatar from '../../assets/Avotriniaina-cutout.webp'
 import { LocalizedLink } from '../../i18n/LocalizedLink'
+import { useI18n } from '../../i18n/useI18n'
 
 export function HeroPhoto() {
+  const { t } = useI18n()
   return (
     <motion.div
       initial={{ opacity: 0, scale: 0.92, y: 12 }}
@@ -18,12 +20,12 @@ export function HeroPhoto() {
       >
         <img
           src={avatar}
-          alt="Avotriniaina Rasamimanana"
+          alt={t.hero.photoAlt}
           className="h-full w-full object-cover object-top"
         />
       </motion.div>
 
-      {/* CTA — gros boutons bien visibles, sous la photo, hauteur commune pour un alignement propre */}
+      {/* Deux boutons en pilule sous la photo : action principale puis action secondaire */}
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
@@ -31,19 +33,16 @@ export function HeroPhoto() {
         className="relative mt-8 flex flex-wrap items-center justify-center gap-3"
       >
         <LocalizedLink
-          to="projects"
-          className="flex h-14 items-center gap-2.5 rounded-full bg-gray-900 py-1 pr-1.5 pl-7 text-base font-semibold text-white shadow-lg transition-transform hover:scale-[1.03] dark:bg-white dark:text-gray-900"
+          to="contact"
+          className="inline-flex h-12 items-center justify-center rounded-full bg-primary px-6 text-sm font-semibold text-white transition-colors hover:bg-primary-strong"
         >
-          Voir mes projets
-          <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent text-white">
-            →
-          </span>
+          {t.nav.cta}
         </LocalizedLink>
         <LocalizedLink
-          to="contact"
-          className="flex h-14 items-center rounded-full border-2 border-gray-300 px-7 text-base font-semibold text-gray-800 transition-colors hover:border-primary hover:text-primary-text dark:border-gray-700 dark:text-gray-200"
+          to="about"
+          className="inline-flex h-12 items-center justify-center rounded-full border border-line px-6 text-sm font-semibold text-text transition-colors hover:bg-surface-sunken"
         >
-          Me contacter
+          {t.hero.ctaAbout}
         </LocalizedLink>
       </motion.div>
     </motion.div>

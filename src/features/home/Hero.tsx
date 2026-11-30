@@ -4,8 +4,8 @@ import { HeroPhoto } from './HeroPhoto'
 import { QuoteBlock } from './QuoteBlock'
 import { StatBlock } from './StatBlock'
 import { BadgesCluster } from './BadgesCluster'
-import { BADGE_LABELS } from './data/badges'
 import { SocialRow } from './SocialRow'
+import { useI18n } from '../../i18n/useI18n'
 
 const EASE = [0.22, 1, 0.36, 1] as const
 
@@ -20,8 +20,9 @@ const item = {
 }
 
 export function Hero() {
+  const { t } = useI18n()
   return (
-    <section className="relative px-6 pt-6 pb-16 sm:pt-8 sm:pb-20">
+    <section className="relative px-6 pt-6 pb-8 sm:pt-8 sm:pb-12">
       <HeroBackground />
 
       <motion.div
@@ -37,38 +38,28 @@ export function Hero() {
             className="mb-3 inline-flex items-center justify-center gap-2 text-sm font-semibold tracking-widest text-gray-500 uppercase dark:text-gray-400"
           >
             <span className="h-px w-6 bg-gray-400" aria-hidden="true" />
-            Bonjour !
+            {t.hero.greeting}
           </motion.p>
 
           <motion.h1
             variants={item}
             className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl"
           >
-            Je suis <span className="text-primary-text">Avotriniaina</span>{' '}
-            <span className="text-accent-text">Ras</span>
+            {t.hero.titleBefore}
+            <span className="text-primary-text">{t.hero.firstName}</span>{' '}
+            <span className="text-accent-text">{t.hero.lastName}</span>
           </motion.h1>
 
           <motion.p
             variants={item}
             className="mx-auto mt-4 max-w-md text-lg text-gray-600 dark:text-gray-400"
           >
-            Développeur Fullstack &amp; Passionné DevOps / Cloud — construire, automatiser
-            et déployer des solutions modernes.
+            {t.hero.subtitle}
           </motion.p>
 
-          {/* Rangée compacte — mobile/tablette uniquement, les colonnes latérales prennent le relais à partir de lg */}
-          <motion.div
-            variants={item}
-            className="mt-6 flex flex-wrap justify-center gap-2 lg:hidden"
-          >
-            {BADGE_LABELS.map((tech) => (
-              <span
-                key={tech}
-                className="rounded-full border border-gray-200 px-3.5 py-1.5 text-xs font-medium text-gray-600 dark:border-gray-800 dark:text-gray-400"
-              >
-                {tech}
-              </span>
-            ))}
+          {/* Mobile et tablette : les mêmes pastilles que sur grand écran, mais immobiles */}
+          <motion.div variants={item} className="mt-6 lg:hidden">
+            <BadgesCluster floating={false} />
           </motion.div>
         </div>
 

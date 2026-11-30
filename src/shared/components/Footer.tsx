@@ -35,7 +35,8 @@ export function Footer() {
                 AR
               </span>
               <span className="text-lg font-semibold tracking-tight">
-                Avotriniaina Ras
+                <span className="text-primary-text">Avotriniaina</span>{' '}
+                <span className="text-accent-text">Ras</span>
               </span>
             </LocalizedLink>
             <p className="mt-4 text-sm leading-relaxed text-text-muted">
