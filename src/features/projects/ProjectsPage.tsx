@@ -1,43 +1,32 @@
-import { motion } from 'framer-motion'
+import { useI18n } from '../../i18n/useI18n'
+import { FinalCta } from '../../shared/components/FinalCta'
+import { Section } from '../../shared/ui/Section'
 import { PROJECTS } from './data/projects'
 import { ProjectsAccordion } from './ProjectsAccordion'
-import { ProjectsGallery } from './ProjectsGallery'
-import { SCREENSHOTS } from './data/screenshots'
-import { FinalCta } from '../../shared/components/FinalCta'
-
-const EASE = [0.22, 1, 0.36, 1] as const
+import { localizeProject } from './types'
 
 export function ProjectsPage() {
+  const { locale, t } = useI18n()
+  const projects = PROJECTS.map((p) => localizeProject(p, locale))
+
   return (
     <>
-      <section className="mx-auto max-w-4xl px-6 pt-10 pb-20 sm:pt-12">
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: EASE }}
-          className="mb-12 text-center"
-        >
-          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Mes projets</h1>
-          <p className="mx-auto mt-3 max-w-xl text-gray-600 dark:text-gray-400">
-            Des réalisations concrètes en environnement web fullstack, mobile et Cloud —
-            conçues avec rigueur et le souci du détail
+      <Section labelledBy="projects-title">
+        <header className="text-center">
+          <h1
+            id="projects-title"
+            className="text-3xl leading-[1.12] font-semibold sm:text-4xl"
+          >
+            {t.projects.title}
+          </h1>
+          <p className="mx-auto mt-4 max-w-2xl text-text-muted">
+            {t.projects.description}
           </p>
-        </motion.div>
-
-        {SCREENSHOTS.length > 0 && (
-          <div className="mb-8">
-            <ProjectsGallery screenshots={SCREENSHOTS} />
-
-            <p className="mt-8 text-center text-sm text-gray-500 dark:text-gray-400">
-              Voici le détail complet de mes projets — du contexte technique à
-              l'architecture.
-            </p>
-          </div>
-        )}
-
-        <ProjectsAccordion projects={PROJECTS} defaultOpenIndex={0} />
-      </section>
-
+        </header>
+        <div className="mx-auto mt-10 max-w-4xl">
+          <ProjectsAccordion projects={projects} defaultOpenIndex={0} />
+        </div>
+      </Section>
       <FinalCta />
     </>
   )

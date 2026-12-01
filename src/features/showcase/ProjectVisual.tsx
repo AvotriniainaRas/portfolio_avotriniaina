@@ -29,7 +29,7 @@ export function ProjectVisual({
   item,
   className,
 }: {
-  item: ShowcaseItem
+  item: Pick<ShowcaseItem, 'slug' | 'kind' | 'title'>
   className?: string
 }) {
   const { locale, t } = useI18n()
