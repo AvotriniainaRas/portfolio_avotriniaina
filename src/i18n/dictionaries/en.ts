@@ -171,6 +171,30 @@ export const en: Dictionary = {
       },
     },
   },
+  about: {
+    title: 'About me',
+    intro:
+      'As a junior fullstack & DevOps developer, I rely on solid hands-on experience with real projects, from backend to interface, a strong passion for DevOps and a grounding in computer networking to carry out your missions end to end.',
+    skills: {
+      title: 'My technical skills',
+      description: 'The technologies I use, grouped by domain.',
+      groups: {
+        frontend: 'Frontend',
+        backend: 'Backend',
+        mobile: 'Mobile',
+        database: 'Databases',
+        devops: 'DevOps & Cloud',
+        architecture: 'Architecture & Methods',
+        networks: 'Networking',
+      },
+    },
+    parcours: { cta: 'See my background', title: 'My background' },
+    cv: {
+      title: 'Keep my profile at hand',
+      text: 'Download my CV to find my background, experience and skills at a glance.',
+    },
+    photoCaption: 'Avotriniaina Rasamimanana',
+  },
   services: {
     titleBefore: 'What I can ',
     titleHighlight: 'build',

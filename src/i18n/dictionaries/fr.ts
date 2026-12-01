@@ -178,6 +178,30 @@ export const fr = {
       },
     },
   },
+  about: {
+    title: 'À propos de moi',
+    intro:
+      "Développeur fullstack & DevOps junior, je m'appuie sur une solide pratique de projets concrets, du backend à l'interface, sur une passion marquée pour le DevOps et sur des notions en réseaux informatiques pour mener vos missions de bout en bout.",
+    skills: {
+      title: 'Mes compétences techniques',
+      description: 'Les technologies que j’utilise, classées par domaine.',
+      groups: {
+        frontend: 'Frontend',
+        backend: 'Backend',
+        mobile: 'Mobile',
+        database: 'Base de données',
+        devops: 'DevOps & Cloud',
+        architecture: 'Architecture & Méthodes',
+        networks: 'Réseaux informatiques',
+      },
+    },
+    parcours: { cta: 'Voir mon parcours', title: 'Mon parcours' },
+    cv: {
+      title: 'Garder mon profil sous la main',
+      text: 'Téléchargez mon CV pour retrouver mon parcours, mes expériences et mes compétences en un coup d’œil.',
+    },
+    photoCaption: 'Avotriniaina Rasamimanana',
+  },
   services: {
     titleBefore: 'Ce que je peux ',
     titleHighlight: 'construire',

@@ -76,6 +76,12 @@
     color-scheme: dark;
   }
 
+  /* Défilement doux vers les ancres ; la règle « reduced-motion » plus bas le coupe. 5rem = hauteur de l'en-tête fixe. */
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
   body {
     background-color: var(--color-surface);
     color: var(--color-text);
