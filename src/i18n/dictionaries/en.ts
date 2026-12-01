@@ -135,6 +135,42 @@ export const en: Dictionary = {
       next: 'Next screenshot',
     },
   },
+  contact: {
+    title: "Let's talk about your project",
+    intro:
+      'A mission to hand over, a project to scope, a question, or just a word? Write to me: I reply quickly.',
+    book: 'Book a call',
+    location: {
+      label: 'Based in',
+      place: 'Fianarantsoa, Madagascar',
+      availability: 'Available for missions, remote or on site (Antananarivo first)',
+    },
+    direct: { label: 'Contact me directly' },
+    elsewhere: 'Also available on',
+    form: {
+      heading: 'Write to me',
+      subheading: 'A mission, a question or a simple message: all are welcome',
+      name: 'Name',
+      namePlaceholder: 'Your name',
+      email: 'Email',
+      emailPlaceholder: 'you@example.com',
+      message: 'Message',
+      messagePlaceholder: 'Describe your need, ask your question or leave me a note...',
+      send: 'Send message',
+      sending: 'Sending...',
+      errors: {
+        name: 'Please enter your name.',
+        email: 'Invalid email address.',
+        message: 'Message too short (10 characters minimum).',
+        send: 'Something went wrong. Try again or write to me directly by email.',
+      },
+      success: {
+        title: 'Message sent',
+        text: 'Thank you, I will reply as soon as possible.',
+        again: 'Send another message',
+      },
+    },
+  },
   services: {
     titleBefore: 'What I can ',
     titleHighlight: 'build',

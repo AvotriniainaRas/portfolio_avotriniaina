@@ -140,6 +140,44 @@ export const fr = {
       next: 'Capture suivante',
     },
   },
+  contact: {
+    title: 'Discutons de votre projet',
+    intro:
+      'Une mission à confier, un projet à cadrer, une question ou simplement un mot ? Écrivez-moi : je vous réponds rapidement.',
+    book: 'Réserver un échange',
+    location: {
+      label: 'Basé à',
+      place: 'Fianarantsoa, Madagascar',
+      availability:
+        'Disponible pour des missions, à distance ou sur place (priorité Antananarivo)',
+    },
+    direct: { label: 'Me contacter directement' },
+    elsewhere: 'Aussi disponible sur',
+    form: {
+      heading: 'Écrivez-moi',
+      subheading: 'Mission, question ou simple message : tout est bienvenu',
+      name: 'Nom',
+      namePlaceholder: 'Votre nom',
+      email: 'E-mail',
+      emailPlaceholder: 'vous@exemple.com',
+      message: 'Message',
+      messagePlaceholder:
+        'Décrivez votre besoin, posez votre question ou laissez-moi un mot...',
+      send: 'Envoyer le message',
+      sending: 'Envoi en cours...',
+      errors: {
+        name: 'Veuillez indiquer votre nom.',
+        email: 'Adresse e-mail invalide.',
+        message: 'Message trop court (10 caractères minimum).',
+        send: 'Une erreur est survenue. Réessayez ou écrivez-moi directement par e-mail.',
+      },
+      success: {
+        title: 'Message envoyé',
+        text: 'Merci, je vous répondrai dès que possible.',
+        again: 'Envoyer un autre message',
+      },
+    },
+  },
   services: {
     titleBefore: 'Ce que je peux ',
     titleHighlight: 'construire',
