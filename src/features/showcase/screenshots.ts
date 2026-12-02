@@ -2,8 +2,8 @@
  * Les captures d'écran se déposent dans src/assets/screenshots/<slug>/ et sont détectées toutes seules :
  * aucune ligne de code à ajouter.
  *
- *   <slug>/<desktop|mobile>-<numéro>-<sujet>.png
- *   ex. aina-trans/desktop-01-tableau-de-bord.png
+ *   <slug>/<desktop|mobile>-<numéro>-<sujet>.webp
+ *   ex. aina-trans/desktop-01-plan-des-sièges.webp (le format .webp reste léger)
  *
  * - desktop / mobile : décide de la maquette (fenêtre de navigateur ou téléphone) ;
  * - le numéro fixe l'ordre, le 01 sert de couverture ;

@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import avatar from '../../assets/Avotriniaina-cutout.webp'
+import avatar from '../../assets/portraits/cutout.webp'
 import { LocalizedLink } from '../../i18n/LocalizedLink'
 import { useI18n } from '../../i18n/useI18n'
 

@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import { useI18n } from '../../../i18n/useI18n'
-import portrait from '../../../assets/avotriniaina_smile_2.jpg'
-import portraitSecondary from '../../../assets/Avotriniaina-cutout.webp'
+import portrait from '../../../assets/portraits/smile.webp'
+import portraitSecondary from '../../../assets/portraits/cutout.webp'
 
 const EASE = [0.22, 1, 0.36, 1] as const
 

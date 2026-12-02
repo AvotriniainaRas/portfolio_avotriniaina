@@ -78,13 +78,13 @@ export function ScreenshotGallery({ slug, title }: { slug: string; title: string
     <>
       {desktops.length > 0 && (
         <ul className="grid gap-4 sm:grid-cols-2" aria-label={t.projects.gallery}>
-          {desktops.map((s) => thumb(s, 'aspect-[16/10]'))}
+          {desktops.map((s) => thumb(s, 'aspect-[2.15/1]'))}
         </ul>
       )}
       {mobiles.length > 0 && (
         <ul
           className={cn(
-            'grid grid-cols-2 gap-4 sm:grid-cols-4',
+            'grid grid-cols-3 gap-4 sm:grid-cols-4 lg:grid-cols-5',
             desktops.length > 0 && 'mt-4'
           )}
           aria-label={t.projects.gallery}

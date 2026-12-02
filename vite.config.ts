@@ -10,5 +10,21 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [react(), tailwindcss(), seoFiles(resolveSiteUrl(env.VITE_SITE_URL))],
+    build: {
+      rollupOptions: {
+        output: {
+          // Les noms de captures contiennent des accents (alt lisibles) : on les retire des fichiers
+          // générés, pour des URL ASCII sûres sur n'importe quel serveur.
+          assetFileNames: (asset) => {
+            const clean = (asset.names?.[0] ?? 'asset')
+              .normalize('NFD')
+              .replace(/[\u0300-\u036f]/g, '')
+            const ext = clean.includes('.') ? clean.slice(clean.lastIndexOf('.')) : ''
+            const base = ext ? clean.slice(0, -ext.length) : clean
+            return `assets/${base}-[hash]${ext}`
+          },
+        },
+      },
+    },
   }
 })

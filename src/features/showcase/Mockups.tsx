@@ -25,7 +25,7 @@ export function BrowserFrame({
         <span className="h-1.5 w-1.5 rounded-full bg-text-muted/40" />
         <span className="ml-2 h-2.5 w-1/2 rounded-full bg-text-muted/15" />
       </div>
-      <div className="aspect-[16/10] overflow-hidden bg-surface">{children}</div>
+      <div className="aspect-[2.15/1] overflow-hidden bg-surface">{children}</div>
     </div>
   )
 }

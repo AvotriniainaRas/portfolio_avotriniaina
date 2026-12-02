@@ -1,5 +1,5 @@
 import { ArrowDown } from 'lucide-react'
-import portrait from '../../assets/avotriniaina_smile_2.jpg'
+import portrait from '../../assets/portraits/smile.webp'
 import { useI18n } from '../../i18n/useI18n'
 import { Badge } from '../../shared/ui/Badge'
 import { Section } from '../../shared/ui/Section'
@@ -45,8 +45,8 @@ export function AboutPage() {
             <img
               src={portrait}
               alt={t.hero.photoAlt}
-              width={760}
-              height={950}
+              width={900}
+              height={1200}
               className="relative aspect-[4/5] w-full rounded-[2rem] border border-line object-cover object-top shadow-print"
             />
           </div>

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { CV_FILES } from '../../config/cv'
-import avatar from '../../assets/Avotriniaina-cutout.webp'
+import avatar from '../../assets/portraits/cutout.webp'
 import { useTheme } from '../theme/useTheme'
 import { Badge } from '../../shared/ui/Badge'
 import { Button, ButtonAnchor, ButtonLink } from '../../shared/ui/Button'
