@@ -267,7 +267,7 @@ export const fr = {
     contact: {
       title: 'Discutons de votre projet — Avotriniaina Ras',
       description:
-        'Décrivez votre projet, votre besoin et votre budget : je vous réponds rapidement. Contact par e-mail ou WhatsApp.',
+        'Une mission à confier, un projet à cadrer ou une question ? Écrivez-moi : je vous réponds rapidement. Contact par e-mail ou WhatsApp.',
     },
     notFound: {
       title: 'Page introuvable — Avotriniaina Ras',

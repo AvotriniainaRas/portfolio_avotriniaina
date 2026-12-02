@@ -256,7 +256,7 @@ export const en: Dictionary = {
     contact: {
       title: "Let's talk about your project — Avotriniaina Ras",
       description:
-        'Describe your project, your needs and your budget: I reply quickly. Reach me by email or WhatsApp.',
+        'A mission to hand over, a project to scope or a question? Write to me: I reply quickly. Reach me by email or WhatsApp.',
     },
     notFound: {
       title: 'Page not found — Avotriniaina Ras',

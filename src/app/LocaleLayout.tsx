@@ -29,6 +29,12 @@ export function LocaleLayout({ locale }: { locale: Locale }) {
     document.documentElement.lang = locale
   }, [locale])
 
+  // Les balises écrites dans le HTML au build (static-pages.ts) servent aux robots sans JavaScript.
+  // Dès que React affiche ses propres balises (composant Seo), on retire les anciennes : pas de doublon.
+  useEffect(() => {
+    document.head.querySelectorAll('[data-prerender]').forEach((el) => el.remove())
+  }, [])
+
   return (
     <I18nContext.Provider value={value}>
       <RouteSeo />
