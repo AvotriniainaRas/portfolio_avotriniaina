@@ -22,7 +22,10 @@ export function useContactForm() {
     }
   }
 
+  /** Pour un robot détecté : on affiche le succès sans rien envoyer, pour ne pas l'aider à s'adapter. */
+  const pretendSent = () => setStatus('success')
+
   const reset = () => setStatus('idle')
 
-  return { status, sendMessage, reset }
+  return { status, sendMessage, pretendSent, reset }
 }

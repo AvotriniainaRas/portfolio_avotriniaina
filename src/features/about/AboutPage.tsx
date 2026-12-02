@@ -1,121 +1,102 @@
-import { motion } from 'framer-motion'
-import { Download } from 'lucide-react'
-import { SKILL_CATEGORIES } from './data/skills'
-import { SkillCategoryCard } from './SkillCategoryCard'
-import { Timeline } from './Timeline'
-import { SoftSkills } from './SoftSkills'
-
-const EASE = [0.22, 1, 0.36, 1] as const
-
-const LANGUAGES = [
-  { label: 'Malagasy', level: 'Langue maternelle' },
-  { label: 'Français', level: 'Courant' },
-  { label: 'Anglais', level: 'Intermédiaire' },
-]
+import { ArrowDown } from 'lucide-react'
+import portrait from '../../assets/portraits/smile.webp'
+import { useI18n } from '../../i18n/useI18n'
+import { Badge } from '../../shared/ui/Badge'
+import { Section } from '../../shared/ui/Section'
+import { SectionHeading } from '../../shared/ui/SectionHeading'
+import { CvCta } from './CvCta'
+import { SKILL_GROUPS } from './data/skills'
+import { Roadmap } from './journey/Roadmap'
 
 export function AboutPage() {
+  const { locale, t } = useI18n()
+  const a = t.about
+
   return (
-    <section className="mx-auto max-w-4xl px-6 pt-10 pb-20 sm:pt-12">
-      <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, ease: EASE }}
-        className="mb-16 text-center"
-      >
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">À propos</h1>
-        <p className="mx-auto mt-4 max-w-xl text-gray-600 dark:text-gray-400">
-          Développeur fullstack &amp; DevOps junior et étudiant en Master 1 en
-          informatique à l&apos;EMIT, avec une solide pratique de projets concrets — du
-          backend à l&apos;interface —, une passion marquée pour le DevOps et des notions
-          en réseaux informatiques.
-        </p>
-      </motion.div>
+    <>
+      {/* Présentation : moi, sans objectif ni appel à l'action */}
+      <Section labelledBy="about-title">
+        <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+          <div>
+            <h1
+              id="about-title"
+              className="text-3xl leading-[1.12] font-semibold sm:text-4xl"
+            >
+              {a.title}
+            </h1>
+            <p className="mt-5 max-w-xl text-justify hyphens-auto text-text-muted">
+              {a.intro}
+            </p>
+            <a
+              href="#parcours"
+              className="mt-7 inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-line px-6 py-2 text-sm font-semibold text-text transition-colors hover:bg-surface-sunken"
+            >
+              {a.parcours.cta}
+              <ArrowDown size={16} aria-hidden="true" />
+            </a>
+          </div>
 
-      {/* Compétences techniques */}
-      <div className="mb-20">
-        <p className="mb-2 inline-flex items-center gap-2 text-sm font-semibold tracking-widest text-gray-500 uppercase dark:text-gray-400">
-          <span className="h-px w-6 bg-gray-400" aria-hidden="true" />
-          Compétences
-        </p>
-        <h2 className="mb-6 text-2xl font-bold tracking-tight sm:text-3xl">
-          Une stack <span className="text-primary">complète</span>, du frontend au
-          déploiement
-        </h2>
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {SKILL_CATEGORIES.map((category, index) => (
-            <SkillCategoryCard key={category.name} category={category} index={index} />
-          ))}
+          {/* Rendu « tirage » : une plaque inclinée derrière la photo, coins très arrondis, ombre douce. */}
+          <div className="relative mx-auto w-full max-w-[17rem] lg:max-w-[19rem]">
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 -rotate-3 rounded-[2rem] border border-line bg-surface-sunken"
+            />
+            <img
+              src={portrait}
+              alt={t.hero.photoAlt}
+              width={900}
+              height={1200}
+              className="relative aspect-[4/5] w-full rounded-[2rem] border border-line object-cover object-top shadow-print"
+            />
+          </div>
         </div>
-      </div>
+      </Section>
 
-      {/* Savoir-être */}
-      <div className="mb-20">
-        <p className="mb-2 inline-flex items-center gap-2 text-sm font-semibold tracking-widest text-gray-500 uppercase dark:text-gray-400">
-          <span className="h-px w-6 bg-gray-400" aria-hidden="true" />
-          Savoir-être
-        </p>
-        <h2 className="mb-6 text-2xl font-bold tracking-tight sm:text-3xl">
-          Ce qui fait la <span className="text-accent">différence</span>, au-delà du code
-        </h2>
-        <SoftSkills />
-      </div>
-
-      {/* Parcours */}
-      <div className="mb-20">
-        <p className="mb-2 inline-flex items-center gap-2 text-sm font-semibold tracking-widest text-gray-500 uppercase dark:text-gray-400">
-          <span className="h-px w-6 bg-gray-400" aria-hidden="true" />
-          Parcours
-        </p>
-        <h2 className="mb-8 text-2xl font-bold tracking-tight sm:text-3xl">
-          De la formation aux <span className="text-primary">projets concrets</span>
-        </h2>
-        <Timeline />
-      </div>
-
-      {/* Langues */}
-      <div className="mb-20">
-        <p className="mb-2 inline-flex items-center gap-2 text-sm font-semibold tracking-widest text-gray-500 uppercase dark:text-gray-400">
-          <span className="h-px w-6 bg-gray-400" aria-hidden="true" />
-          Langues
-        </p>
-        <h2 className="mb-6 text-2xl font-bold tracking-tight sm:text-3xl">
-          De quoi <span className="text-accent">échanger</span> sans barrière
-        </h2>
-        <div className="flex flex-col divide-y divide-gray-200 dark:divide-gray-800">
-          {LANGUAGES.map((lang) => (
-            <div key={lang.label} className="flex items-center justify-between py-3.5">
-              <p className="font-semibold text-gray-900 dark:text-white">{lang.label}</p>
-              <p className="text-sm text-gray-500 dark:text-gray-400">{lang.level}</p>
-            </div>
+      {/* Ce que j'apporte */}
+      <Section tone="sunken" labelledBy="skills-title">
+        <SectionHeading
+          id="skills-title"
+          title={a.skills.title}
+          description={a.skills.description}
+          wide
+        />
+        {/* Grille de cartes identiques ; la dernière ligne, incomplète, reste alignée à gauche. */}
+        <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {SKILL_GROUPS.map(({ id, icon: Icon, skills }) => (
+            <li key={id} className="rounded-2xl border border-line bg-surface-raised p-6">
+              <div className="flex items-center gap-3 border-b border-line pb-4 sm:min-h-[4.5rem]">
+                <span
+                  aria-hidden="true"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary-text"
+                >
+                  <Icon size={20} />
+                </span>
+                <h3 className="font-display text-lg font-semibold">
+                  {a.skills.groups[id]}
+                </h3>
+              </div>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {skills[locale].map((skill) => (
+                  <li key={skill}>
+                    <Badge>{skill}</Badge>
+                  </li>
+                ))}
+              </ul>
+            </li>
           ))}
-        </div>
-      </div>
+        </ul>
+      </Section>
 
-      {/* CTA de clôture */}
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-60px' }}
-        transition={{ duration: 0.5, ease: EASE }}
-        className="rounded-3xl bg-gray-950 px-8 py-14 text-center dark:bg-black"
-      >
-        <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
-          Envie d&apos;en savoir plus{' '}
-          <span className="text-accent">ou de garder mon profil sous la main</span> ?
-        </h2>
-        <p className="mx-auto mt-3 max-w-md text-gray-400">
-          Téléchargez mon CV pour retrouver mon parcours, mes expériences et mes
-          compétences en un coup d&apos;œil.
-        </p>
-        <a
-          href="/CV_RASAMIMANANA_Avotriniaina.pdf"
-          download
-          className="mt-6 inline-flex h-12 items-center gap-2 rounded-full bg-accent px-6 text-sm font-semibold text-white shadow-lg transition-transform hover:scale-[1.03]"
-        >
-          <Download size={16} strokeWidth={2} />
-          Télécharger mon CV
-        </a>
-      </motion.div>
-    </section>
+      {/* Parcours : une feuille de route, de gauche à droite (en colonne sur petit écran) */}
+      <Section id="parcours" labelledBy="parcours-title">
+        <SectionHeading id="parcours-title" title={a.parcours.title} wide />
+        <div className="mt-10">
+          <Roadmap />
+        </div>
+      </Section>
+
+      <CvCta />
+    </>
   )
 }

@@ -1,11 +1,13 @@
 import { motion } from 'framer-motion'
 import { Code2, Smartphone, Cloud, Server } from 'lucide-react'
+import { useI18n } from '../../i18n/useI18n'
 
 const EASE = [0.22, 1, 0.36, 1] as const
 
 const CATEGORY_ICONS = [Code2, Smartphone, Server, Cloud]
 
 export function StatBlock() {
+  const { t } = useI18n()
   return (
     <motion.div
       initial={{ opacity: 0, x: -16 }}
@@ -26,10 +28,11 @@ export function StatBlock() {
       </div>
 
       <p className="mt-3 text-2xl font-bold text-gray-900 dark:text-white">
-        10<span className="text-primary">+</span>
+        {t.hero.statValue}
+        <span className="text-primary-text">+</span>
       </p>
       <p className="text-xs font-medium text-gray-500 dark:text-gray-400">
-        Projets réalisés — web, mobile, DevOps &amp; Cloud
+        {t.hero.statLabel}
       </p>
     </motion.div>
   )

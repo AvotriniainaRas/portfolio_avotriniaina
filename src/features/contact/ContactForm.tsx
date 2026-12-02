@@ -1,28 +1,41 @@
-import { useRef, useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { Send, CheckCircle2, XCircle, Loader2 } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { CheckCircle2, Loader2, Send, XCircle } from 'lucide-react'
+import { useI18n } from '../../i18n/useI18n'
+import { cn } from '../../shared/ui/cn'
 import { useContactForm } from './useContactForm'
 
-const EASE = [0.22, 1, 0.36, 1] as const
+/** Délai minimal entre l'affichage du formulaire et l'envoi : un humain n'écrit pas un message en moins de 3 s. */
+const MIN_DELAY_MS = 3000
+
+const FIELD =
+  'w-full rounded-xl border border-line bg-surface-sunken px-4 py-3 text-base text-text outline-none transition-colors placeholder:text-text-muted focus:border-primary-text focus:bg-surface'
+const ERROR_TEXT = 'mt-1.5 text-sm text-red-700 dark:text-red-300'
 
 export function ContactForm() {
+  const { t } = useI18n()
+  const f = t.contact.form
   const formRef = useRef<HTMLFormElement>(null)
-  const { status, sendMessage, reset } = useContactForm()
+  const openedAt = useRef(0)
+  const { status, sendMessage, pretendSent, reset } = useContactForm()
   const [errors, setErrors] = useState<{
     name?: string
     email?: string
     message?: string
   }>({})
 
-  const validate = (formData: FormData) => {
-    const name = String(formData.get('from_name') ?? '').trim()
-    const email = String(formData.get('from_email') ?? '').trim()
-    const message = String(formData.get('message') ?? '').trim()
+  useEffect(() => {
+    openedAt.current = Date.now()
+  }, [status])
+
+  const validate = (data: FormData) => {
+    const name = String(data.get('from_name') ?? '').trim()
+    const email = String(data.get('from_email') ?? '').trim()
+    const message = String(data.get('message') ?? '').trim()
     const next: typeof errors = {}
 
-    if (name.length < 2) next.name = 'Veuillez indiquer votre nom.'
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) next.email = 'E-mail invalide.'
-    if (message.length < 10) next.message = 'Message trop court (10 caractères min).'
+    if (name.length < 2) next.name = f.errors.name
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) next.email = f.errors.email
+    if (message.length < 10) next.message = f.errors.message
 
     setErrors(next)
     return Object.keys(next).length === 0
@@ -30,35 +43,41 @@ export function ContactForm() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    if (!formRef.current) return
+    const form = formRef.current
+    if (!form) return
 
-    const formData = new FormData(formRef.current)
-    if (!validate(formData)) return
+    const data = new FormData(form)
+    if (!validate(data)) return
 
-    await sendMessage(formRef.current)
-    formRef.current.reset()
+    // Champ piège : invisible pour une personne, rempli par la plupart des robots.
+    const trap = String(data.get('website') ?? '')
+    const tooFast = Date.now() - openedAt.current < MIN_DELAY_MS
+    if (trap || tooFast) {
+      pretendSent()
+      return
+    }
+
+    await sendMessage(form)
+    form.reset()
   }
 
   if (status === 'success') {
     return (
-      <motion.div
-        initial={{ opacity: 0, scale: 0.95 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.4, ease: EASE }}
-        className="flex flex-col items-center rounded-2xl border border-gray-200 bg-white p-10 text-center dark:border-gray-800 dark:bg-gray-900/40"
+      <div
+        role="status"
+        className="flex flex-col items-center rounded-2xl border border-line bg-surface-raised p-10 text-center"
       >
-        <CheckCircle2 size={40} className="text-accent" />
-        <h3 className="mt-4 text-lg font-semibold">Message envoyé !</h3>
-        <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
-          Merci, je vous répondrai dès que possible.
-        </p>
+        <CheckCircle2 size={40} aria-hidden="true" className="text-accent-text" />
+        <h2 className="mt-4 text-xl font-semibold">{f.success.title}</h2>
+        <p className="mt-1 text-text-muted">{f.success.text}</p>
         <button
+          type="button"
           onClick={reset}
-          className="mt-6 text-sm font-medium text-primary hover:underline"
+          className="mt-6 text-sm font-semibold text-primary-text underline-offset-4 hover:underline"
         >
-          Envoyer un autre message
+          {f.success.again}
         </button>
-      </motion.div>
+      </div>
     )
   }
 
@@ -67,95 +86,121 @@ export function ContactForm() {
       ref={formRef}
       onSubmit={handleSubmit}
       noValidate
-      className="space-y-5 rounded-2xl border border-gray-200 bg-white p-8 dark:border-gray-800 dark:bg-gray-900/40"
+      className="space-y-5 rounded-2xl border border-line bg-surface-raised p-6 sm:p-8"
     >
-      <div className="mb-2 flex items-center gap-2.5 border-b border-gray-100 pb-5 dark:border-gray-800">
-        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gray-900 text-xs font-bold text-white dark:bg-white dark:text-gray-900">
+      <div className="flex items-center gap-3 border-b border-line pb-5">
+        <span
+          aria-hidden="true"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-text text-xs font-bold text-surface"
+        >
           AR
         </span>
         <div>
-          <span className="block font-semibold tracking-tight">Avotriniaina Ras</span>
-          <span className="block text-xs text-gray-500 dark:text-gray-400">
-            Contactez-moi directement ici
-          </span>
+          <h2 className="font-display text-lg font-semibold">{f.heading}</h2>
+          <p className="text-sm text-text-muted">{f.subheading}</p>
         </div>
       </div>
 
       <div>
         <label htmlFor="from_name" className="mb-1.5 block text-sm font-medium">
-          Nom
+          {f.name}
         </label>
         <input
           id="from_name"
           name="from_name"
           type="text"
-          className="w-full rounded-xl border border-transparent bg-gray-100 px-4 py-3 text-sm outline-none transition-colors focus:border-primary focus:bg-white dark:bg-gray-800/60 dark:focus:bg-gray-800"
-          placeholder="Votre nom"
+          autoComplete="name"
+          aria-invalid={errors.name ? true : undefined}
+          aria-describedby={errors.name ? 'err-name' : undefined}
+          className={FIELD}
+          placeholder={f.namePlaceholder}
         />
-        {errors.name && <p className="mt-1 text-xs text-red-500">{errors.name}</p>}
+        {errors.name && (
+          <p id="err-name" className={ERROR_TEXT}>
+            {errors.name}
+          </p>
+        )}
       </div>
 
       <div>
         <label htmlFor="from_email" className="mb-1.5 block text-sm font-medium">
-          E-mail
+          {f.email}
         </label>
         <input
           id="from_email"
           name="from_email"
           type="email"
-          className="w-full rounded-xl border border-transparent bg-gray-100 px-4 py-3 text-sm outline-none transition-colors focus:border-primary focus:bg-white dark:bg-gray-800/60 dark:focus:bg-gray-800"
-          placeholder="vous@exemple.com"
+          autoComplete="email"
+          aria-invalid={errors.email ? true : undefined}
+          aria-describedby={errors.email ? 'err-email' : undefined}
+          className={FIELD}
+          placeholder={f.emailPlaceholder}
         />
-        {errors.email && <p className="mt-1 text-xs text-red-500">{errors.email}</p>}
+        {errors.email && (
+          <p id="err-email" className={ERROR_TEXT}>
+            {errors.email}
+          </p>
+        )}
       </div>
 
       <div>
         <label htmlFor="message" className="mb-1.5 block text-sm font-medium">
-          Message
+          {f.message}
         </label>
         <textarea
           id="message"
           name="message"
           rows={5}
-          className="w-full resize-none rounded-xl border border-transparent bg-gray-100 px-4 py-3 text-sm outline-none transition-colors focus:border-primary focus:bg-white dark:bg-gray-800/60 dark:focus:bg-gray-800"
-          placeholder="Décrivez votre projet ou votre demande..."
+          aria-invalid={errors.message ? true : undefined}
+          aria-describedby={errors.message ? 'err-message' : undefined}
+          className={cn(FIELD, 'resize-none')}
+          placeholder={f.messagePlaceholder}
         />
-        {errors.message && <p className="mt-1 text-xs text-red-500">{errors.message}</p>}
+        {errors.message && (
+          <p id="err-message" className={ERROR_TEXT}>
+            {errors.message}
+          </p>
+        )}
       </div>
 
-      <AnimatePresence>
-        {status === 'error' && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="flex items-center gap-2 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-600 dark:bg-red-950/30"
-          >
-            <XCircle size={16} />
-            Une erreur est survenue. Réessayez ou contactez-moi directement par e-mail.
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* Champ piège (honeypot) : hors écran, ignoré des lecteurs d'écran et du clavier. */}
+      <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+        <input
+          type="text"
+          name="website"
+          tabIndex={-1}
+          autoComplete="off"
+          defaultValue=""
+        />
+      </div>
 
-      <motion.button
+      {status === 'error' && (
+        <div
+          role="alert"
+          className="flex items-start gap-2 rounded-lg border border-red-700/30 bg-red-700/10 px-4 py-3 text-sm text-red-700 dark:border-red-300/30 dark:text-red-300"
+        >
+          <XCircle size={16} aria-hidden="true" className="mt-0.5 shrink-0" />
+          {f.errors.send}
+        </div>
+      )}
+
+      <button
         type="submit"
         disabled={status === 'sending'}
-        whileHover={{ scale: status === 'sending' ? 1 : 1.02 }}
-        whileTap={{ scale: status === 'sending' ? 1 : 0.98 }}
-        className="flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-white transition-opacity disabled:opacity-60"
+        className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-white transition-colors hover:bg-primary-strong disabled:opacity-60"
       >
         {status === 'sending' ? (
           <>
-            <Loader2 size={16} className="animate-spin" />
-            Envoi en cours...
+            <Loader2 size={16} aria-hidden="true" className="animate-spin" />
+            {f.sending}
           </>
         ) : (
           <>
-            <Send size={16} />
-            Envoyer le message
+            <Send size={16} aria-hidden="true" />
+            {f.send}
           </>
         )}
-      </motion.button>
+      </button>
     </form>
   )
 }

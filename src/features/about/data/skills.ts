@@ -1,25 +1,32 @@
 import {
+  Cloud,
+  Database,
+  Layers,
   Layout,
+  Network,
   Server,
   Smartphone,
-  Database,
-  Cloud,
-  Layers,
-  Network,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
+import type { Locale } from '../../../i18n/config'
 
-export interface SkillCategory {
-  name: string
+export type SkillGroupId =
+  'frontend' | 'backend' | 'mobile' | 'database' | 'devops' | 'architecture' | 'networks'
+
+export interface SkillGroup {
+  id: SkillGroupId
   icon: LucideIcon
-  skills: string[]
+  /** Les noms de technologies ne se traduisent pas ; seules quelques mentions changent. */
+  skills: Record<Locale, string[]>
 }
 
-export const SKILL_CATEGORIES: SkillCategory[] = [
+const same = (list: string[]): Record<Locale, string[]> => ({ fr: list, en: list })
+
+export const SKILL_GROUPS: SkillGroup[] = [
   {
-    name: 'Frontend',
+    id: 'frontend',
     icon: Layout,
-    skills: [
+    skills: same([
       'React',
       'Angular 17+',
       'TypeScript',
@@ -28,27 +35,30 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       'Tailwind CSS',
       'HTML5',
       'CSS3',
-    ],
+    ]),
   },
   {
-    name: 'Backend',
+    id: 'backend',
     icon: Server,
-    skills: ['Spring Boot', 'NestJS', 'Node.js', 'API REST', 'Laravel', 'JWT'],
+    skills: {
+      fr: ['Spring Boot', 'NestJS', 'Node.js', 'API REST', 'Laravel', 'JWT'],
+      en: ['Spring Boot', 'NestJS', 'Node.js', 'REST API', 'Laravel', 'JWT'],
+    },
   },
   {
-    name: 'Mobile',
+    id: 'mobile',
     icon: Smartphone,
-    skills: ['Flutter', 'Dart', 'React Native'],
+    skills: same(['Flutter', 'Dart', 'React Native']),
   },
   {
-    name: 'Base de données',
+    id: 'database',
     icon: Database,
-    skills: ['PostgreSQL', 'MySQL', 'SQLite', 'Prisma'],
+    skills: same(['PostgreSQL', 'MySQL', 'SQLite', 'Prisma']),
   },
   {
-    name: 'DevOps & Cloud',
+    id: 'devops',
     icon: Cloud,
-    skills: [
+    skills: same([
       'Git',
       'GitHub',
       'GitLab',
@@ -58,22 +68,34 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       'Nginx',
       'Supabase',
       'Cloudflare',
-    ],
+    ]),
   },
   {
-    name: 'Architecture & Méthodes',
+    id: 'architecture',
     icon: Layers,
-    skills: ['Clean Architecture', 'MVC', 'Principes SOLID', 'Microservices'],
+    skills: {
+      fr: ['Clean Architecture', 'MVC', 'Principes SOLID', 'Microservices'],
+      en: ['Clean Architecture', 'MVC', 'SOLID principles', 'Microservices'],
+    },
   },
   {
-    name: 'Réseaux informatiques',
+    id: 'networks',
     icon: Network,
-    skills: [
-      'Routage (OSPF, EIGRP, RIP)',
-      'VLANs',
-      'Administration réseau',
-      'Packet Tracer',
-      'TCP/IP',
-    ],
+    skills: {
+      fr: [
+        'Routage (OSPF, EIGRP, RIP)',
+        'VLANs',
+        'Administration réseau',
+        'Packet Tracer',
+        'TCP/IP',
+      ],
+      en: [
+        'Routing (OSPF, EIGRP, RIP)',
+        'VLANs',
+        'Network administration',
+        'Packet Tracer',
+        'TCP/IP',
+      ],
+    },
   },
 ]

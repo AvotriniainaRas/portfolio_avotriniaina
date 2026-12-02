@@ -1,47 +1,44 @@
-import { motion } from 'framer-motion'
+import { CalendarDays } from 'lucide-react'
+import { CAL_URL } from '../../config/site'
+import { useI18n } from '../../i18n/useI18n'
+import { Section } from '../../shared/ui/Section'
 import { ContactForm } from './ContactForm'
 import { ContactInfoBlocks } from './ContactInfoBlocks'
 import { ContactMethods } from './ContactMethods'
 
-const EASE = [0.22, 1, 0.36, 1] as const
-
 export function ContactPage() {
+  const { t } = useI18n()
+  const c = t.contact
+
   return (
-    <section className="mx-auto max-w-5xl px-6 pt-10 pb-20 sm:pt-12">
-      <div className="grid gap-14 lg:grid-cols-[1fr_1fr] lg:gap-10">
-        {/* Colonne gauche : badge, titre, infos */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: EASE }}
-        >
-          <p className="inline-flex items-center gap-2 text-sm font-semibold tracking-widest text-gray-500 uppercase dark:text-gray-400">
-            <span className="h-px w-6 bg-gray-400" aria-hidden="true" />
-            Me contacter
-          </p>
-
-          <h1 className="mt-5 text-3xl font-bold tracking-tight sm:text-4xl">
-            Discutons de votre projet
+    <Section labelledBy="contact-title">
+      <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+        <div>
+          <h1
+            id="contact-title"
+            className="text-3xl leading-[1.12] font-semibold sm:text-4xl"
+          >
+            {c.title}
           </h1>
+          <p className="mt-4 max-w-xl text-text-muted">{c.intro}</p>
 
-          <p className="mt-5 max-w-md text-gray-600 dark:text-gray-400">
-            Une question, une opportunité de stage, ou juste envie d'échanger sur un
-            projet ? Choisissez le canal qui vous convient, ou écrivez-moi directement.
-          </p>
+          <a
+            href={CAL_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 inline-flex h-12 items-center justify-center gap-2 rounded-full border border-line px-6 text-sm font-semibold text-text transition-colors hover:bg-surface-sunken"
+          >
+            <CalendarDays size={16} aria-hidden="true" />
+            {c.book}
+            <span className="sr-only">{t.finalCta.newTab}</span>
+          </a>
 
           <ContactInfoBlocks />
           <ContactMethods />
-        </motion.div>
+        </div>
 
-        {/* Colonne droite : formulaire */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1, ease: EASE }}
-        >
-          <ContactForm />
-        </motion.div>
+        <ContactForm />
       </div>
-    </section>
+    </Section>
   )
 }

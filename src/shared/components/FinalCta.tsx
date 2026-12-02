@@ -1,65 +1,69 @@
 import { motion } from 'framer-motion'
-import { Link } from 'react-router-dom'
-import { SOCIAL_LINKS } from '../data/socialLinks'
+import { CalendarDays } from 'lucide-react'
+import { CAL_URL } from '../../config/site'
+import { LocalizedLink } from '../../i18n/LocalizedLink'
+import { useI18n } from '../../i18n/useI18n'
 
 const EASE = [0.22, 1, 0.36, 1] as const
+const EMAIL = 'avotriniainaras2@gmail.com'
 
+/**
+ * Bannière de fin de page : toujours sombre (classe « dark » locale).
+ * Les réseaux sociaux ne sont pas répétés ici : ils sont déjà dans le pied de page juste dessous.
+ */
 export function FinalCta() {
+  const { t } = useI18n()
+  const c = t.finalCta
+
   return (
-    <section className="bg-gray-950 px-6 py-20 sm:py-24 dark:bg-black">
+    <section
+      aria-labelledby="final-cta-title"
+      className="dark bg-night px-6 py-8 text-text sm:py-12"
+    >
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-80px' }}
         transition={{ duration: 0.6, ease: EASE }}
-        className="mx-auto max-w-2xl text-center"
+        className="mx-auto max-w-3xl text-center"
       >
-        <p className="mb-3 inline-flex items-center gap-2 text-sm font-semibold tracking-widest text-accent uppercase">
-          Disponible pour un stage ou une mission freelance
-        </p>
-        <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-          Un projet en tête ? Discutons-en.
+        <h2
+          id="final-cta-title"
+          className="font-display text-3xl font-semibold tracking-tight text-white sm:text-5xl"
+        >
+          {c.titleBefore}
+          <span className="text-primary-text">{c.titleHighlight}</span>
         </h2>
-        <p className="mx-auto mt-4 max-w-md text-gray-400">
-          Stage, mission freelance, ou simplement une idée à explorer ensemble — je suis à
-          un message près.
-        </p>
+        <p className="mx-auto mt-4 max-w-lg text-gray-400">{c.description}</p>
 
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-          <Link
-            to="/contact"
-            className="inline-flex h-14 items-center gap-2.5 rounded-full bg-accent py-1 pr-1.5 pl-7 text-base font-semibold text-white shadow-lg transition-transform hover:scale-[1.03]"
+        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <LocalizedLink
+            to="contact"
+            className="inline-flex h-12 w-full items-center justify-center rounded-full bg-primary px-6 text-sm font-semibold text-white transition-colors hover:bg-primary-strong sm:w-auto"
           >
-            Me contacter
-            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white/15">
-              →
-            </span>
-          </Link>
+            {c.contact}
+          </LocalizedLink>
           <a
-            href="mailto:avotriniainaras2@gmail.com"
-            className="text-sm font-medium text-gray-300 hover:text-white"
+            href={CAL_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full border border-white/30 px-6 text-sm font-semibold text-text transition-colors hover:bg-white/10 sm:w-auto"
           >
-            avotriniainaras2@gmail.com
+            <CalendarDays aria-hidden="true" size={16} />
+            {c.book}
+            <span className="sr-only"> {c.newTab}</span>
           </a>
         </div>
 
-        <div className="mt-10 flex justify-center gap-3">
-          {SOCIAL_LINKS.map((social) => {
-            const Icon = social.icon
-            return (
-              <a
-                key={social.label}
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={social.label}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-gray-800 text-gray-400 transition-colors hover:border-accent hover:text-accent"
-              >
-                <Icon size={16} />
-              </a>
-            )
-          })}
-        </div>
+        <p className="mt-6 text-sm text-gray-400">
+          {c.orWrite}{' '}
+          <a
+            href={`mailto:${EMAIL}`}
+            className="font-medium text-gray-200 underline underline-offset-4 hover:text-white"
+          >
+            {EMAIL}
+          </a>
+        </p>
       </motion.div>
     </section>
   )
