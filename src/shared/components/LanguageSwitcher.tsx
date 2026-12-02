@@ -13,9 +13,10 @@ function LocaleOption({ target, active }: { target: Locale; active: boolean }) {
       lang={target}
       hrefLang={target}
       aria-current={active ? 'true' : undefined}
-      aria-label={
+      // Le nom accessible commence par le texte visible (« FR ») : exigé par WCAG 2.5.3 (étiquette dans le nom)
+      aria-label={`${target.toUpperCase()} – ${
         active ? LOCALE_NAMES[target] : t.language.switchTo(LOCALE_NAMES[target])
-      }
+      }`}
       // On mémorise le choix UNIQUEMENT quand le visiteur clique : arriver sur /en par un lien partagé
       // ne doit pas écraser sa préférence.
       onClick={() => storeLocale(target)}

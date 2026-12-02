@@ -21,6 +21,11 @@ export function HeroPhoto() {
         <img
           src={avatar}
           alt={t.hero.photoAlt}
+          width={700}
+          height={820}
+          // C'est l'élément le plus grand visible au chargement (LCP) : on demande son téléchargement en priorité
+          fetchPriority="high"
+          decoding="async"
           className="h-full w-full object-cover object-top"
         />
       </motion.div>

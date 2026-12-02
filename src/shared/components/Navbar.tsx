@@ -24,19 +24,14 @@ const LINKS = [
 
 function Logo({ onClick }: { onClick?: () => void }) {
   return (
-    <LocalizedNavLink
-      to="home"
-      onClick={onClick}
-      aria-label="Avotriniaina Ras"
-      className="flex items-center gap-3"
-    >
+    <LocalizedNavLink to="home" onClick={onClick} className="flex items-center gap-3">
       <span
         aria-hidden="true"
         className="flex h-9 w-9 items-center justify-center rounded-full bg-text text-sm font-bold text-surface"
       >
         AR
       </span>
-      <span className="hidden text-base font-semibold tracking-tight sm:inline">
+      <span className="sr-only text-base font-semibold tracking-tight sm:not-sr-only">
         Avotriniaina Ras
       </span>
     </LocalizedNavLink>

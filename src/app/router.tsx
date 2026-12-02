@@ -2,12 +2,14 @@ import { lazy, Suspense } from 'react'
 import { createBrowserRouter, type RouteObject } from 'react-router-dom'
 import { LocaleLayout } from './LocaleLayout'
 import { LegacyRedirect, RootRedirect } from './redirects'
+import {
+  AboutPage,
+  ContactPage,
+  NotFoundPage,
+  ProjectDetailPage,
+  ProjectsPage,
+} from './lazyPages'
 import { HomePage } from '../features/home/HomePage'
-import { ProjectsPage } from '../features/projects/ProjectsPage'
-import { ProjectDetailPage } from '../features/projects/ProjectDetailPage'
-import { AboutPage } from '../features/about/AboutPage'
-import { ContactPage } from '../features/contact/ContactPage'
-import { NotFoundPage } from '../shared/components/NotFoundPage'
 import { LOCALES, type Locale } from '../i18n/config'
 import { ROUTE_PATHS, type RouteKey } from '../i18n/routes'
 
