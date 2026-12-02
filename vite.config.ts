@@ -1,4 +1,5 @@
-import { defineConfig, loadEnv } from 'vite'
+import { loadEnv } from 'vite'
+import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { seoFiles } from './vite-plugins/seo-files'
@@ -16,6 +17,13 @@ export default defineConfig(({ mode }) => {
       seoFiles(resolveSiteUrl(env.VITE_SITE_URL)),
       staticPages(resolveSiteUrl(env.VITE_SITE_URL)),
     ],
+    // Tests : jsdom simule un navigateur ; les fichiers *.test.ts(x) sont placés à côté du code testé.
+    test: {
+      environment: 'jsdom',
+      include: ['src/**/*.test.{ts,tsx}'],
+      restoreMocks: true,
+      setupFiles: ['src/test-setup.ts'],
+    },
     build: {
       rollupOptions: {
         output: {
